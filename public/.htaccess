@@ -1,0 +1,17 @@
+# Angular is a single-page app: deep links like /190/26/dominary/1 aren't real files on
+# disk, they're client-side routes. Without this, Apache 404s on them directly. Rewrite any
+# request that isn't an existing file or directory back to index.html so Angular's router can
+# take over and parse the URL itself.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /athas/moons/
+
+  # Let real files (js, css, fonts, favicon, etc.) and index.html itself through untouched.
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Everything else falls back to index.html.
+  RewriteRule ^ index.html [L]
+</IfModule>

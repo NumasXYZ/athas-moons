@@ -1,0 +1,48 @@
+@switch (kind()) {
+  @case ('high') {
+    <svg viewBox="0 0 32 34" fill="none" aria-hidden="true">
+      <circle cx="16" cy="17" r="7" fill="currentColor" />
+      <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="16" y1="2" x2="16" y2="6" />
+        <line x1="16" y1="28" x2="16" y2="32" />
+        <line x1="1" y1="17" x2="5" y2="17" />
+        <line x1="27" y1="17" x2="31" y2="17" />
+        <line x1="5.5" y1="6.5" x2="8.3" y2="9.3" />
+        <line x1="23.7" y1="24.7" x2="26.5" y2="27.5" />
+        <line x1="5.5" y1="27.5" x2="8.3" y2="24.7" />
+        <line x1="23.7" y1="9.3" x2="26.5" y2="6.5" />
+      </g>
+    </svg>
+  }
+  @case ('ascending') {
+    <svg viewBox="0 0 32 34" fill="none" aria-hidden="true">
+      <line x1="2" y1="22" x2="30" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <path d="M9 22 A7 7 0 0 1 23 22 Z" fill="currentColor" />
+      <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="16" y1="12" x2="16" y2="9" />
+        <line x1="9.5" y1="14.5" x2="7.3" y2="12.3" />
+        <line x1="22.5" y1="14.5" x2="24.7" y2="12.3" />
+      </g>
+      <path d="M11 7 L16 2 L21 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  }
+  @case ('descending') {
+    <svg viewBox="0 0 32 34" fill="none" aria-hidden="true">
+      <line x1="2" y1="22" x2="30" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <path d="M9 22 A7 7 0 0 1 23 22 Z" fill="currentColor" />
+      <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="16" y1="12" x2="16" y2="9" />
+        <line x1="9.5" y1="14.5" x2="7.3" y2="12.3" />
+        <line x1="22.5" y1="14.5" x2="24.7" y2="12.3" />
+      </g>
+      <path d="M11 29 L16 34 L21 29" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  }
+  @case ('low') {
+    <svg viewBox="0 0 32 34" fill="none" aria-hidden="true">
+      <line x1="2" y1="22" x2="30" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+      <path d="M11 22 A5 5 0 0 1 21 22 Z" fill="currentColor" opacity="0.6" />
+      <line x1="16" y1="14" x2="16" y2="11" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+    </svg>
+  }
+}

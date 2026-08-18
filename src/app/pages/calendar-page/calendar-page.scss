@@ -1,0 +1,11 @@
+/* Transparent to layout so date-picker/sky-view/.moons remain direct flex children of
+   .page in app.html, preserving the original spacing/gap behaviour. */
+:host {
+  display: contents;
+}
+
+.moons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}

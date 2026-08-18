@@ -1,0 +1,147 @@
+.picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1rem 1.5rem;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+
+  &.wide {
+    grid-column: 1 / -1;
+  }
+}
+
+label {
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  color: var(--text-dim);
+}
+
+input,
+select {
+  background: var(--input-bg);
+  color: var(--text);
+  border: 1px solid var(--panel-border);
+  border-radius: 0.4rem;
+  padding: 0.4rem 0.5rem;
+  font-size: inherit;
+  line-height: inherit;
+  font-family: var(--font-display);
+}
+
+input[type='range'] {
+  accent-color: var(--accent);
+}
+
+/* The month/festival select packs in a long name + season, which reads poorly in the
+   decorative Tablelands face - use the same legible body font as the year/day suffixes. */
+#entry {
+  font-family: var(--font-body);
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.input-with-suffix {
+  display: flex;
+  align-items: center;
+  background: var(--input-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 0.4rem;
+
+  input,
+  select {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+  }
+
+  input.narrow,
+  select.narrow {
+    flex: none;
+    width: 3.5rem;
+  }
+
+  .suffix {
+    flex: 1;
+    min-width: 0;
+    padding-right: 0.6rem;
+    color: var(--accent);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-left: 1px solid var(--panel-border);
+    padding-left: 0.6rem;
+    margin-left: 0.1rem;
+  }
+
+  .suffix.icon {
+    flex: none;
+    width: 2.6rem;
+    display: flex;
+    justify-content: center;
+    color: var(--accent);
+    cursor: default;
+
+    app-sun-icon {
+      width: 1.5rem;
+      height: 1.6rem;
+    }
+  }
+
+  &:focus-within {
+    outline: 1px solid var(--accent);
+  }
+}
+
+.long-date {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--panel-border);
+  padding-top: 0.9rem;
+  margin-top: 0.25rem;
+
+  p {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+  }
+}
+
+.badges {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+
+  &.conjunction {
+    background: var(--conjunction-bg);
+    color: var(--conjunction-text);
+  }
+}
+
+.badge-icon {
+  width: 0.95rem;
+  height: 1rem;
+}

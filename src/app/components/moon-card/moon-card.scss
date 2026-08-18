@@ -1,0 +1,62 @@
+:host {
+  display: flex;
+}
+
+.moon-card {
+  display: flex;
+  flex: 1;
+  gap: 1.25rem;
+  align-items: center;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+
+  &.ral {
+    border-color: color-mix(in srgb, #8fbf6b 40%, var(--panel-border));
+  }
+
+  &.guthay {
+    border-color: color-mix(in srgb, #e8c86a 40%, var(--panel-border));
+  }
+}
+
+.disk {
+  width: 100px;
+  height: 100px;
+  flex: none;
+  filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.5));
+}
+
+.details {
+  flex: 1;
+  min-width: 0;
+}
+
+h3 {
+  margin: 0 0 0.15rem;
+  font-size: 1.2rem;
+}
+
+.lore {
+  margin: 0 0 0.75rem;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.75rem;
+  margin: 0;
+}
+
+dt {
+  color: var(--text-dim);
+  font-size: 0.8rem;
+}
+
+dd {
+  margin: 0;
+  font-size: 0.9rem;
+}

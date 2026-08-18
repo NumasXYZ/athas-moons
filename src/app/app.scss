@@ -1,0 +1,37 @@
+.page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 0.25rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.4rem;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+}
+
+.subtitle {
+  margin: 0.3rem 0 0;
+  color: var(--text-dim);
+}
+
+footer {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  text-align: center;
+  line-height: 1.5;
+
+  a {
+    color: var(--accent);
+  }
+}

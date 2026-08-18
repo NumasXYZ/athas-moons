@@ -1,0 +1,85 @@
+<div class="picker">
+  <div class="field">
+    <label for="ka">King's Age</label>
+    <input
+      id="ka"
+      type="number"
+      min="1"
+      max="500"
+      [ngModel]="cal.kingsAge()"
+      (ngModelChange)="onKingsAgeChange($event)"
+    />
+  </div>
+
+  <div class="field">
+    <label for="year">Year in Age (1&ndash;77)</label>
+    <div class="input-with-suffix">
+      <input
+        id="year"
+        class="narrow"
+        type="number"
+        min="1"
+        max="77"
+        [ngModel]="cal.yearInAge()"
+        (ngModelChange)="onYearChange($event)"
+      />
+      <span class="suffix">{{ cal.yearNameStr() }}</span>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="entry">Month / Festival Week</label>
+    <div class="input-with-suffix">
+      <select id="entry" [ngModel]="cal.entryIndex()" (ngModelChange)="onEntryChange($event)">
+        @for (opt of entryOptions; track opt.index) {
+          <option [value]="opt.index" [title]="opt.entry.season">
+            {{ opt.entry.name }}{{ opt.entry.isFestival ? ' (festival)' : '' }}
+          </option>
+        }
+      </select>
+      <span class="suffix icon" [title]="cal.season()" [attr.aria-label]="cal.season()">
+        <app-sun-icon [kind]="seasonIconKind()" />
+      </span>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="day">Day</label>
+    <div class="input-with-suffix">
+      <select id="day" class="narrow" [ngModel]="cal.day()" (ngModelChange)="onDayChange($event)">
+        @for (d of dayOptions; track d) {
+          <option [value]="d">{{ d }}</option>
+        }
+      </select>
+      <span class="suffix">{{ cal.weekdayName() }}</span>
+    </div>
+  </div>
+
+  <div class="field wide">
+    <label for="hour">Time of Day &mdash; {{ cal.timeLabel() }}</label>
+    <input
+      id="hour"
+      type="range"
+      min="0"
+      max="23.83"
+      step="0.1667"
+      [ngModel]="cal.hour()"
+      (ngModelChange)="onHourChange($event)"
+    />
+  </div>
+
+  <div class="long-date">
+    <p>{{ cal.longDateString() }}</p>
+    <div class="badges">
+      @if (cal.isHighestSun()) {
+        <span class="badge"><app-sun-icon kind="high" class="badge-icon" />Highest Sun</span>
+      }
+      @if (cal.isLowSun()) {
+        <span class="badge"><app-sun-icon kind="low" class="badge-icon" />Low Sun</span>
+      }
+      @if (cal.inConjunction()) {
+        <span class="badge conjunction">Ral &amp; Guthay in Conjunction</span>
+      }
+    </div>
+  </div>
+</div>

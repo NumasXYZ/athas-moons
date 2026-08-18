@@ -1,0 +1,29 @@
+This repository's LICENSE (PolyForm Noncommercial 1.0.0) covers the original code in this
+project only. It does not, and cannot, license the following:
+
+- Dark Sun setting material. "Ral", "Guthay", "Athas", the King's Age / Free Year calendar
+  terminology, and the rest of the Dark Sun setting are Copyright Wizards of the Coast. No
+  ownership or license over that material is claimed or granted here - see the in-app footer.
+
+- The Tablelands font (src/assets/fonts/). Sourced from athas.org's community resources page and
+  assumed here to be licensed CC BY-SA by athas.org - this has not been independently confirmed
+  (exact version, and the specific original author behind athas.org's page, are both unverified).
+  Confirm the precise terms on athas.org before relying on this.
+
+  Required CC BY-SA attribution: "Tablelands" font by athas.org, licensed under CC BY-SA
+  (https://creativecommons.org/licenses/by-sa/4.0/). No modifications have been made to the font
+  file itself, as distributed by athas.org.
+
+  Note on ShareAlike: CC BY-SA's "ShareAlike" clause was written for creative works, not fonts,
+  and its application to software that merely embeds an unmodified font (rather than adapting the
+  font itself) is a genuinely unsettled question - font foundries generally avoid CC BY-SA for
+  exactly this reason, preferring licenses like the SIL Open Font License that address embedding
+  directly. This project bundles the font file unmodified (no subsetting or format conversion
+  beyond the .otf/.ttf as provided), which is the more defensible side of that ambiguity, but it
+  is not a guarantee. If you plan to redistribute this project publicly, get clarity from
+  athas.org on their intended terms for embedding rather than relying on this assumption.
+
+- The calendar and moon mechanics were reconstructed from the readme of the freeware "Merchant's
+  Calendar 1.0" by Dave Ries-Clark ("Angantyr"), whose own terms permitted free, non-commercial
+  use and distribution alongside its readme. This project's code is an independent
+  reimplementation, not a copy of that program.

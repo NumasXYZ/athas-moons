@@ -1,0 +1,68 @@
+@font-face {
+  font-family: 'Tablelands';
+  src:
+    url('assets/fonts/Tablelands Regular.otf') format('opentype'),
+    url('assets/fonts/Tablelands Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Without this, browsers render native widgets (select's option popup, scrollbars) with
+     their default light skin regardless of our custom colors, washing out to grey-on-white. */
+  color-scheme: dark;
+
+  --bg: #100a08;
+  --panel-bg: #1c130f;
+  --panel-border: #40261a;
+  --text: #f2e4d2;
+  --text-dim: #b89a80;
+  --accent: #e8a13a;
+  --accent-soft: rgba(232, 161, 58, 0.15);
+  --input-bg: #241811;
+  --conjunction-bg: rgba(200, 90, 220, 0.18);
+  --conjunction-text: #d79bf0;
+
+  /* Tablelands is decorative and hard to read in running text, so it's reserved for
+     headings and form controls. Everything else uses a legible serif stack. */
+  --font-display: 'Tablelands', 'Segoe UI', system-ui, sans-serif;
+  --font-body: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: radial-gradient(ellipse at top, #2a140c 0%, var(--bg) 60%);
+  color: var(--text);
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+label,
+legend {
+  font-family: var(--font-display);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-display);
+}
+
+option {
+  background: var(--input-bg);
+  color: var(--text);
+}

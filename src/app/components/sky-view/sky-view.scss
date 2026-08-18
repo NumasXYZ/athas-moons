@@ -1,0 +1,32 @@
+.sky-view {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.horizon-label {
+  fill: var(--text-dim);
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.body-label {
+  fill: var(--text);
+  font-family: var(--font-body);
+  font-size: 11px;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #000;
+  stroke-opacity: 0.55;
+  stroke-width: 3px;
+}
+

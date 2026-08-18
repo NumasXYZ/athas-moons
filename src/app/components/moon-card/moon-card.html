@@ -1,0 +1,32 @@
+<div class="moon-card" [class.ral]="moon() === 'ral'" [class.guthay]="moon() === 'guthay'">
+  <svg class="disk" viewBox="0 0 120 120" role="img" [attr.aria-label]="state().name + ' phase disk'">
+    <circle [attr.cx]="diskCenter" [attr.cy]="diskCenter" [attr.r]="diskR" [attr.fill]="shadowColor()" />
+    <path [attr.d]="phasePath()" [attr.fill]="state().color" />
+    <circle [attr.cx]="diskCenter" [attr.cy]="diskCenter" [attr.r]="diskR" fill="none" stroke="#000" stroke-opacity="0.3" stroke-width="1" />
+  </svg>
+
+  <div class="details">
+    <h3>{{ state().name }}</h3>
+    <p class="lore">{{ lore() }}</p>
+
+    <dl>
+      <dt>Phase</dt>
+      <dd>{{ state().phaseName }} &middot; {{ (state().illumination * 100) | number: '1.0-0' }}% lit</dd>
+
+      <dt>Sky position</dt>
+      <dd>
+        @if (state().aboveHorizon) {
+          Above the horizon
+        } @else {
+          Below the horizon
+        }
+      </dd>
+
+      <dt>Rises</dt>
+      <dd>{{ riseLabel() }}</dd>
+
+      <dt>Sets</dt>
+      <dd>{{ setLabel() }}</dd>
+    </dl>
+  </div>
+</div>

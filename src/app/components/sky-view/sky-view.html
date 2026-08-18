@@ -1,0 +1,60 @@
+<div class="sky-view">
+  <svg
+    viewBox="0 0 400 220"
+    role="img"
+    aria-label="A stylised 180° sweep of the sky from horizon to horizon. Bodies below the line have not yet risen, or have already set."
+  >
+    <defs>
+      <radialGradient id="skyGradient" cx="50%" cy="85%" r="90%">
+        <stop offset="0%" stop-color="#5a2a12" />
+        <stop offset="45%" stop-color="#3a1c15" />
+        <stop offset="100%" stop-color="#150c14" />
+      </radialGradient>
+      <clipPath id="skyClip">
+        <rect x="0" y="0" width="400" height="170" />
+      </clipPath>
+      <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffcf6b" />
+        <stop offset="100%" stop-color="#ff7a1a" />
+      </radialGradient>
+    </defs>
+
+    <rect x="0" y="0" width="400" height="220" fill="url(#skyGradient)" />
+
+    <g clip-path="url(#skyClip)">
+      <path
+        [attr.d]="'M ' + (cx - radius) + ' ' + cy + ' A ' + radius + ' ' + radius + ' 0 0 1 ' + (cx + radius) + ' ' + cy"
+        fill="none"
+        stroke="#6b3a24"
+        stroke-width="1"
+        stroke-dasharray="2 4"
+        opacity="0.4"
+      />
+
+      @if (sun().visible) {
+        <circle [attr.cx]="sun().x" [attr.cy]="sun().y" r="22" fill="url(#sunGlow)" opacity="0.35" />
+        <circle [attr.cx]="sun().x" [attr.cy]="sun().y" [attr.r]="sun().r" fill="url(#sunGlow)" />
+        <text [attr.x]="sun().x" [attr.y]="sun().labelY" class="body-label">The Dark Sun</text>
+      }
+
+      @if (guthay().visible) {
+        <circle [attr.cx]="guthay().x" [attr.cy]="guthay().y" [attr.r]="guthay().r" [attr.fill]="guthay().shadowColor" />
+        <path [attr.d]="guthay().phasePath" [attr.fill]="guthay().color" />
+        <circle [attr.cx]="guthay().x" [attr.cy]="guthay().y" [attr.r]="guthay().r" fill="none" stroke="#000" stroke-opacity="0.25" stroke-width="0.5" />
+        <text [attr.x]="guthay().x" [attr.y]="guthay().labelY" class="body-label">Guthay</text>
+      }
+
+      @if (ral().visible) {
+        <circle [attr.cx]="ral().x" [attr.cy]="ral().y" [attr.r]="ral().r" [attr.fill]="ral().shadowColor" />
+        <path [attr.d]="ral().phasePath" [attr.fill]="ral().color" />
+        <circle [attr.cx]="ral().x" [attr.cy]="ral().y" [attr.r]="ral().r" fill="none" stroke="#000" stroke-opacity="0.25" stroke-width="0.5" />
+        <text [attr.x]="ral().x" [attr.y]="ral().labelY" class="body-label">Ral</text>
+      }
+    </g>
+
+    <rect x="0" [attr.y]="cy" width="400" [attr.height]="220 - cy" fill="#0d0805" />
+    <line x1="0" [attr.y1]="cy" x2="400" [attr.y2]="cy" stroke="#c9612a" stroke-width="1.5" opacity="0.7" />
+    <text x="8" [attr.y]="cy + 18" class="horizon-label">East</text>
+    <text x="368" [attr.y]="cy + 18" class="horizon-label">West</text>
+  </svg>
+</div>
